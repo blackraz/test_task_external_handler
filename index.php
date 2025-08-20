@@ -118,9 +118,9 @@ if( ! class_exists( 'TT_EXTERNAL_HANDLER' ) ) {
 		}
 		
 		private function create_table(): bool {
-			$tbl = preg_replace( '/[^a-zA-Z0-9_]/', '', (string) TT_TABLE_NAME );
+			$tbl = TT_TABLE_NAME;
 			if( $tbl === '' ) return false;
-			$db_charset_safe = preg_replace( '/[^a-zA-Z0-9_]/', '', (string) TT_DB_CHARSET );
+			$db_charset_safe = TT_DB_CHARSET;
 			if( $db_charset_safe === '' ) $db_charset_safe = 'utf8mb4';
 			$sql = "CREATE TABLE IF NOT EXISTS `{$tbl}` (
 					  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
